@@ -45,7 +45,6 @@ const ItemFilter = ({ filter, setFilter }) => {
               src="/coin-icon.svg"
               alt="Coin Icon"
             />
-            <span className="item-filter__divider"></span>
             <p className="item-filter__amount">{player.currency.coins}</p>
           </div>
 
@@ -55,7 +54,6 @@ const ItemFilter = ({ filter, setFilter }) => {
               src="/raid-key-icon.svg"
               alt="Raid Key Icon"
             />
-            <span className="item-filter__divider"></span>
             <p className="item-filter__amount">{player.currency.raidKeys}</p>
           </div>
         </div>

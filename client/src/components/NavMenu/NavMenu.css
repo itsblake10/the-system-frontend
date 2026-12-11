@@ -8,32 +8,43 @@
   list-style: none;
 }
 
-/* .nav-menu__list-item {
-} */
+.nav-menu__list-item {
+  margin: 5px 0 0 0;
+}
 
 .nav-menu__link {
-  color: #97e8ff;
-  font-size: 20px;
+  display: inline-block;
+  color: white;
+  font-size: var(--font-2xl);
+
+  transition: transform 0.1s ease;
 }
 
 .nav-menu__link:hover {
   color: #15b1ff;
+  text-shadow: 0 0 8px #15b1ff;
+  transform: scale(1.03);
 }
 
 .nav-menu__log-out {
-  padding: 0;
-  margin: 10px 0 0 0;
-  width: 85%;
-  max-height: min-content;
-  font-size: 20px;
+  padding: 3px;
+  margin: 50px 0 0 0;
+  width: 50%;
+  height: 80%;
+  font-size: var(--font-xl);
   font-weight: bold;
-  color: #ff6868;
+  color: #ff0000;
   cursor: pointer;
   border: 3px solid;
   border-radius: 0;
   background: none;
+
+  transition: transform 0.2s ease;
 }
 
 .nav-menu__log-out:hover {
-  color: #ff0f0f;
+  background-color: #ff0000;
+  border-color: #ff0000;
+  color: #13152f;
+  box-shadow: 0 0 10px #ff0000;
 }

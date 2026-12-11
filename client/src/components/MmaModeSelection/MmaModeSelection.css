@@ -5,15 +5,15 @@
 
 .mma-mode-selection__title {
   color: #97e8ff;
-  font-size: 18px;
+  font-size: var(--font-base);
   text-decoration: underline;
   font-weight: 600;
 }
 
 .mma-mode-selection__subtxt {
-  color: #97e8ff;
-  font-size: 12px;
-  margin: 0 0 25px 0;
+  color: white;
+  font-size: var(--font-xs);
+  margin: 5px 0 25px 0;
   text-align: center;
 }
 
@@ -28,9 +28,8 @@
   background: none;
   border: #97e8ff 3px solid;
   color: #97e8ff;
-  font-size: 20px;
+  font-size: var(--font-l);
   font-weight: bolder;
-  line-height: 28px;
   padding: 10px;
 }
 
@@ -40,8 +39,9 @@
 }
 
 .mma-mode-selection__button-text {
-  font-size: 10px;
+  font-size: var(--font-2xs);
   font-weight: 500;
+  margin: 5px 0 0 0;
 }
 
 .mma-mode-selection__submit-button {
@@ -49,20 +49,49 @@
   border-radius: 0;
   border: #97e8ff 3px solid;
   color: #97e8ff;
-  font-size: 26px;
+  font-size: var(--font-xl);
   font-weight: bold;
   line-height: 24px;
   cursor: pointer;
 
-  transition: 0.3s;
+  transition: transform 0.2s ease;
 }
 
 .mma-mode-selection__submit-button:not(:disabled):hover {
-  border: #15b1ff 3px solid;
-  color: #15b1ff;
+  color: #13152f;
+  background-color: #15b1ff;
+  border-color: #15b1ff;
 }
 
 .mma-mode-selection__submit-button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* ------------------------------------ MEDIA QUERIES ----------------------------------- */
+@media (min-width: 600px) {
+  .quest-objective-selection__task-container {
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 30px;
+    margin: 0 0 30px 0;
+  }
+
+  .quest-objective-selection__objective-container {
+    border-top: 1px solid white;
+    border-bottom: 1px solid white;
+    border-radius: 3%;
+    margin: 0 0 0 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .mma-mode-selection__buttons {
+    flex-direction: row;
+  }
+
+  .mma-mode-selection__button {
+    width: 100%;
+    padding: 40px 10px;
+  }
 }

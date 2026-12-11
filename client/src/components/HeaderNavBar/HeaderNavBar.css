@@ -34,9 +34,25 @@
   text-decoration: none;
   color: #15b1ff;
   font-weight: bold;
+  font-size: var(--font-s);
 }
 
 .header-nav-bar__link.active {
   background-color: #15b1ff;
   color: #13152f;
+}
+
+/* ------------------------------------ MEDIA QUERIES ----------------------------------- */
+@media (min-width: 600px) {
+  .header-nav-bar__link {
+    height: 40px;
+  }
+
+  .header-nav-bar__link.active {
+    height: 40px;
+  }
+
+  .header-nav-bar__list {
+    line-height: 28pt;
+  }
 }

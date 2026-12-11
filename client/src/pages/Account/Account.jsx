@@ -33,17 +33,19 @@ function Account({ onOpenConfirmModal }) {
   return (
     <main className="account__page">
       <h1 className="account__title">ACCOUNT</h1>
-      <div className="account__container">
-        <ChangeEmail />
-      </div>
-      <div className="account__container">
-        <ChangePassword />
+      <div className="account__grid">
+        <div className="account__container">
+          <ChangeEmail />
+        </div>
+        <div className="account__container">
+          <ChangePassword />
+        </div>
       </div>
       <div className="account__buttons">
         <button
           className="account__button account__button_reset"
           onClick={() =>
-            onOpenConfirmModal(handleResetAccount, "Reset all progress?")
+            onOpenConfirmModal(handleResetAccount, "Reset All Progress?")
           }
         >
           RESET ACCOUNT
@@ -53,7 +55,7 @@ function Account({ onOpenConfirmModal }) {
           onClick={() =>
             onOpenConfirmModal(
               handleDeleteAccount,
-              "Delete your account permanently?",
+              "Delete Your Account Permanently?",
             )
           }
         >

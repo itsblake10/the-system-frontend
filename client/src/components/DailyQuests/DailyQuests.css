@@ -1,7 +1,6 @@
 .daily-quests {
-  background-color: rgba(19, 21, 47, 0.5);
+  background-color: rgba(19, 21, 47, 0.8);
   border: 2px #15b1ff solid;
-  height: fit-content;
   display: flex;
   flex-direction: column;
   min-width: 100%;
@@ -24,7 +23,7 @@
 
 .daily-quests__heading {
   color: #97e8ff;
-  font-size: 20px;
+  font-size: var(--font-l);
   box-sizing: border-box;
   border: 1px #97e8ff solid;
   padding: 0 10px 0 10px;
@@ -33,10 +32,10 @@
 
 .daily-quests__list-heading {
   color: #97e8ff;
-  font-size: 16px;
+  font-size: var(--font-base);
   font-weight: bold;
   text-decoration: underline;
-  margin: 10px 0 5px 0;
+  margin: 10px 0 8px 0;
 }
 
 .daily-quests__list {
@@ -45,16 +44,16 @@
   flex-direction: column;
   margin: 0 auto;
   width: 80%;
-  gap: 5px;
+  gap: 10px;
 }
 
 .daily-quests__warning {
   color: #97e8ff;
-  font-size: 10px;
+  font-size: var(--font-2xs);
   font-weight: 600;
   width: 70%;
   align-self: center;
-  text-align: start;
+  text-align: center;
   margin: 15px 0 10px 0;
 }
 
@@ -73,13 +72,14 @@
 
 .daily-quests__countdown-text {
   color: #97e8ff;
-  font-size: 12px;
+  font-size: var(--font-xs);
+  font-weight: 600;
 }
 
 .daily-quests__countdown {
-  color: #97e8ff;
+  color: white;
   font-family: monospace;
-  font-size: 16px;
+  font-size: var(--font-base);
   line-height: 25px;
   font-weight: bold;
 
@@ -88,4 +88,10 @@
 
 .daily-quests__countdown_red {
   color: red;
+}
+
+@media (min-width: 1024px) {
+  .daily-quests {
+    grid-area: daily-quests;
+  }
 }

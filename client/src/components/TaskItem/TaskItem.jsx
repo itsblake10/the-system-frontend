@@ -136,7 +136,8 @@ const TaskItem = ({ task, section }) => {
         </button>
 
         <span className="task-item__amount">
-          [{task.amount ?? 0}/{task.goal}]
+          [<span className="task-item__number">{task.amount ?? 0}</span>/
+          <span className="task-item__number">{task.goal}</span>]
         </span>
 
         <button

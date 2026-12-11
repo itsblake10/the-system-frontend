@@ -14,9 +14,11 @@
 }
 
 .task-selection__name {
-  color: #97e8ff;
+  color: white;
+  font-size: var(--font-xs);
   margin: 0 8px 0 0;
   text-align: start;
+  align-self: center;
 }
 
 .task-selection__container {
@@ -37,7 +39,7 @@
   border: none;
   background: none;
   color: #97e8ff;
-  font-size: 20px;
+  font-size: var(--font-base);
   font-weight: bold;
 
   line-height: 1;
@@ -60,10 +62,11 @@
 .task-selection__amount-container {
   margin: 0 3px 0 5px;
   font-weight: bold;
+  font-size: var(--font-s);
 }
 
 .task-selection__amount {
-  color: #97e8ff;
+  color: white;
 }
 
 .task-selection__amount_red {
@@ -76,7 +79,7 @@
   border: none;
   background: none;
   color: #97e8ff;
-  font-size: 16px;
+  font-size: var(--font-base);
   font-weight: 600;
   cursor: pointer;
 

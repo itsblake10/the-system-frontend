@@ -2,13 +2,14 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  font-weight: 600;
 }
 
 .task-item__task {
   color: #97e8ff;
   align-self: center;
   font-weight: bold;
+  font-size: var(--font-s);
+  color: white;
 }
 
 .task-item__checkbox-container {
@@ -29,7 +30,7 @@
   border: none;
   background: none;
   color: #97e8ff;
-  font-size: 20px;
+  font-size: var(--font-l);
   font-weight: bold;
 
   line-height: 1;
@@ -54,6 +55,11 @@
   color: #97e8ff;
   margin: 0 5px;
   font-weight: bold;
+  font-size: var(--font-s);
+}
+
+.task-item__number {
+  color: white;
 }
 
 .task-item__checkbox {

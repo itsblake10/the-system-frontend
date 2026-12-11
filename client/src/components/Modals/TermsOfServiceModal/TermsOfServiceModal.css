@@ -3,7 +3,9 @@
 
 .tos-modal__text {
   color: white;
-  font-size: 12px;
-  max-height: 250px;
+  font-size: var(--font-s);
+  max-height: 350px;
   overflow: scroll;
+  margin: 20px 0 10px 0;
+  padding: 0 10px 0 5px;
 }

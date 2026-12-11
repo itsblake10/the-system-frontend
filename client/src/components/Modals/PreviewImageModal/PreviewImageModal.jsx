@@ -12,7 +12,7 @@ const PreviewImageModal = () => {
     <div className="preview-img-modal">
       <img
         className="preview-img-modal__image"
-        src={player.playerInformation.avatar}
+        src={player?.playerInformation.avatar || null}
         alt="Image Preview"
       />
     </div>

@@ -5,12 +5,12 @@
 
 .footer__container {
   min-height: 100px;
-  border-top: solid #15b1ff 2px;
+  border-top: clamp(0.5px, 0.2vw, 1px) solid #15b1ff;
 }
 
 .footer__logo {
-  min-width: 120px;
-  width: 20%;
+  min-width: 105px;
+  width: 10%;
   margin: 15px 0 0 15px;
   display: flex;
 }
@@ -23,28 +23,30 @@
   flex-direction: column;
   align-items: center;
   gap: 15px;
-  font-size: large;
 }
 
 .footer__nav-button {
   width: max-content;
   font-family: "arimo", "Helvetica Neue", sans-serif;
-  font-size: 14px;
+  font-size: var(--font-xs);
   padding: 0;
   color: #97e8ff;
   cursor: pointer;
   border: none;
   background: none;
+
+  transition: transform 0.1s ease;
 }
 
 .footer__nav-button:hover {
-  font-weight: bold;
+  transform: scale(1.03);
+  text-shadow: 0 0 8px #15b1ff;
   color: #15b1ff;
 }
 
 .footer__copyright {
   width: max-content;
-  font-size: 14px;
+  font-size: var(--font-2xs);
   color: #97e8ff;
   padding: 0 0 15px 15px;
 }

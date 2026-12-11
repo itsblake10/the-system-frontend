@@ -50,119 +50,123 @@ const QuestObjectiveSelection = ({
         coins upon completion.
       </p>
       <div className="quest-objective-selection__task-container">
-        <h3 className="quest-objective-selection__sub-title">DAILY QUESTS</h3>
-        <p className="quest-objective-selection__desc">
-          Daily tasks that reset every 24 hours, Failing to complete them will
-          cause your player to take damage.
-        </p>
-        <p className="quest-objective-selection__sub-desc">
-          Minimum of 2 required.
-        </p>
-        <div className="quest-objective-selection__list-labels">
-          <p className="quest-objective-selection__list-label_task">TASK</p>
-          <p className="quest-objective-selection__list-label_goal">GOAL</p>
+        <div className="quest-objective-selection__quest-container">
+          <h3 className="quest-objective-selection__sub-title">DAILY QUESTS</h3>
+          <p className="quest-objective-selection__desc">
+            Daily tasks that reset every 24 hours, Failing to complete them will
+            cause your player to take damage.
+          </p>
+          <p className="quest-objective-selection__sub-desc">
+            Minimum of 2 required.
+          </p>
+          <div className="quest-objective-selection__list-labels">
+            <p className="quest-objective-selection__list-label_task">TASK</p>
+            <p className="quest-objective-selection__list-label_goal">GOAL</p>
+          </div>
+          <ul className="quest-objective-selection__qst-list">
+            {Array.from({ length: questSlots }).map((_id, index) => {
+              const quest = data.dailyQuests?.taskList[index];
+              const isAvailable = index <= data.dailyQuests?.taskList.length;
+
+              return (
+                <li
+                  key={quest?.id ?? index}
+                  className="quest-objective-selection__qst-item"
+                >
+                  {quest ? (
+                    <TaskSelectionItem
+                      task={quest}
+                      onRemoveTask={onRemoveTask}
+                      updateTaskGoal={updateTaskGoal}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      className={`quest-objective-selection__add-button ${
+                        !isAvailable
+                          ? "quest-objective-selection__add-button_disabled"
+                          : ""
+                      }`}
+                      disabled={!isAvailable}
+                      onClick={() =>
+                        onOpenTaskModal(
+                          "quest-list",
+                          (quest) => {
+                            onAddTask("quest", quest);
+                          },
+                          data.dailyQuests.taskList,
+                          data.mmaMode,
+                        )
+                      }
+                    >
+                      +
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <ul className="quest-objective-selection__qst-list">
-          {Array.from({ length: questSlots }).map((_id, index) => {
-            const quest = data.dailyQuests?.taskList[index];
-            const isAvailable = index <= data.dailyQuests?.taskList.length;
 
-            return (
-              <li
-                key={quest?.id ?? index}
-                className="quest-objective-selection__qst-item"
-              >
-                {quest ? (
-                  <TaskSelectionItem
-                    task={quest}
-                    onRemoveTask={onRemoveTask}
-                    updateTaskGoal={updateTaskGoal}
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    className={`quest-objective-selection__add-button ${
-                      !isAvailable
-                        ? "quest-objective-selection__add-button_disabled"
-                        : ""
-                    }`}
-                    disabled={!isAvailable}
-                    onClick={() =>
-                      onOpenTaskModal(
-                        "quest-list",
-                        (quest) => {
-                          onAddTask("quest", quest);
-                        },
-                        data.dailyQuests.taskList,
-                        data.mmaMode,
-                      )
-                    }
-                  >
-                    +
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
+        <div className="quest-objective-selection__objective-container">
+          <h3 className="quest-objective-selection__sub-title">
+            WEEKLY OBJECTIVES
+          </h3>
+          <p className="quest-objective-selection__desc">
+            Larger more rewarding weekly tasks that reset every 7 days. There is
+            no penalty if you don't complete them.
+          </p>
+          <p className="quest-objective-selection__sub-desc">
+            Optional, not required
+          </p>
+          <div className="quest-objective-selection__list-labels">
+            <p className="quest-objective-selection__list-label_task">TASK</p>
+            <p className="quest-objective-selection__list-label_goal">GOAL</p>
+          </div>
+          <ul className="quest-objective-selection__obj-list">
+            {Array.from({ length: objectiveSlots }).map((_id, index) => {
+              const objective = data.mainObjectives?.taskList[index];
+              const isAvailable = index <= data.mainObjectives?.taskList.length;
 
-        <h3 className="quest-objective-selection__sub-title">
-          WEEKLY OBJECTIVES
-        </h3>
-        <p className="quest-objective-selection__desc">
-          Larger more rewarding weekly tasks that reset every 7 days. There is
-          no penalty if you don't complete them.
-        </p>
-        <p className="quest-objective-selection__sub-desc">
-          Optional, not required
-        </p>
-        <div className="quest-objective-selection__list-labels">
-          <p className="quest-objective-selection__list-label_task">TASK</p>
-          <p className="quest-objective-selection__list-label_goal">GOAL</p>
+              return (
+                <li
+                  key={objective?.id ?? index}
+                  className="quest-objective-selection__qst-item"
+                >
+                  {objective ? (
+                    <TaskSelectionItem
+                      task={objective}
+                      onRemoveTask={onRemoveTask}
+                      updateTaskGoal={updateTaskGoal}
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      className={`quest-objective-selection__add-button ${
+                        !isAvailable
+                          ? "quest-objective-selection__add-button_disabled"
+                          : ""
+                      }`}
+                      disabled={!isAvailable}
+                      onClick={() =>
+                        onOpenTaskModal(
+                          "objective-list",
+                          (objective) => {
+                            onAddTask("objective", objective);
+                          },
+                          data.mainObjectives.taskList,
+                          data.mmaMode,
+                        )
+                      }
+                    >
+                      +
+                    </button>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
         </div>
-        <ul className="quest-objective-selection__obj-list">
-          {Array.from({ length: objectiveSlots }).map((_id, index) => {
-            const objective = data.mainObjectives?.taskList[index];
-            const isAvailable = index <= data.mainObjectives?.taskList.length;
-
-            return (
-              <li
-                key={objective?.id ?? index}
-                className="quest-objective-selection__qst-item"
-              >
-                {objective ? (
-                  <TaskSelectionItem
-                    task={objective}
-                    onRemoveTask={onRemoveTask}
-                    updateTaskGoal={updateTaskGoal}
-                  />
-                ) : (
-                  <button
-                    type="button"
-                    className={`quest-objective-selection__add-button ${
-                      !isAvailable
-                        ? "quest-objective-selection__add-button_disabled"
-                        : ""
-                    }`}
-                    disabled={!isAvailable}
-                    onClick={() =>
-                      onOpenTaskModal(
-                        "objective-list",
-                        (objective) => {
-                          onAddTask("objective", objective);
-                        },
-                        data.mainObjectives.taskList,
-                        data.mmaMode,
-                      )
-                    }
-                  >
-                    +
-                  </button>
-                )}
-              </li>
-            );
-          })}
-        </ul>
       </div>
       <button
         className="quest-objective-selection__submit-button"

@@ -82,62 +82,74 @@ const InventoryItemModal = ({ item }) => {
   return (
     <div className="inventory-item-modal">
       <h2 className="inventory-item-modal__title">{item.name}</h2>
-      <div className="inventory-item-modal__image-cont">
-        <img
-          className="inventory-item-modal__image"
-          src={itemIcon}
-          alt="Item Image"
-        />
+      <div className="inventory-item-modal__item">
+        <div className="inventory-item-modal__image-cont">
+          <img
+            className="inventory-item-modal__image"
+            src={itemIcon}
+            alt="Item Image"
+          />
+        </div>
+        <div className="inventory-item-modal__info">
+          <section className="inventory-item-modal__specs-section">
+            <ul className="inventory-item-modal__specs">
+              <li className="inventory-item-modal__specs-item">
+                <span className="inventory-item-modal__specs-label">Name:</span>
+                <span className="inventory-item-modal__specs-name">
+                  {item.name}
+                </span>
+              </li>
+              <span className="inventory-item-modal__specs-divide">|</span>
+              <li className="inventory-item-modal__specs-item">
+                <span className="inventory-item-modal__specs-label">Type:</span>
+                <span className="inventory-item-modal__specs-type">
+                  {item.itemType}
+                </span>
+              </li>
+              <span className="inventory-item-modal__specs-divide">|</span>
+              <li className="inventory-item-modal__specs-item">
+                <span className="inventory-item-modal__specs-label">
+                  Level:
+                </span>
+                <span className="inventory-item-modal__specs-level">
+                  {item.levelRequirement || "N/A"}
+                </span>
+              </li>
+              <span className="inventory-item-modal__specs-divide">|</span>
+              <li className="inventory-item-modal__specs-item">
+                <span className="inventory-item-modal__specs-label">
+                  Rarity:
+                </span>
+                <span className="inventory-item-modal__specs-rarity">
+                  {item.rarity || "N/A"}
+                </span>
+              </li>
+              <span className="inventory-item-modal__specs-divide">|</span>
+              <li className="inventory-item-modal__specs-item">
+                <span className="inventory-item-modal__specs-label">Qty:</span>
+                <span className="inventory-item-modal__specs-qty">
+                  {inventoryItem?.quantity ?? 0}
+                </span>
+              </li>
+              <span className="inventory-item-modal__specs-divide">|</span>
+              <li className="inventory-item-modal__specs-item">
+                <span className="inventory-item-modal__specs-label">
+                  Effect:
+                </span>
+                <span className="inventory-item-modal__specs-effect">
+                  {item.effect?.damage || "N/A"}
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section className="inventory-item-modal__desc">
+            <h3 className="inventory-item-modal__desc-title">Description:</h3>
+            <p className="inventory-item-modal__desc-text">
+              {item.description}
+            </p>
+          </section>
+        </div>
       </div>
-      <section className="inventory-item-modal__specs-section">
-        <ul className="inventory-item-modal__specs">
-          <li className="inventory-item-modal__specs-item">
-            <span className="inventory-item-modal__specs-label">Name:</span>
-            <span className="inventory-item-modal__specs-name">
-              {item.name}
-            </span>
-          </li>
-          <span className="inventory-item-modal__specs-divide">|</span>
-          <li className="inventory-item-modal__specs-item">
-            <span className="inventory-item-modal__specs-label">Type:</span>
-            <span className="inventory-item-modal__specs-type">
-              {item.itemType}
-            </span>
-          </li>
-          <span className="inventory-item-modal__specs-divide">|</span>
-          <li className="inventory-item-modal__specs-item">
-            <span className="inventory-item-modal__specs-label">Level:</span>
-            <span className="inventory-item-modal__specs-level">
-              {item.levelRequirement || "N/A"}
-            </span>
-          </li>
-          <span className="inventory-item-modal__specs-divide">|</span>
-          <li className="inventory-item-modal__specs-item">
-            <span className="inventory-item-modal__specs-label">Rarity:</span>
-            <span className="inventory-item-modal__specs-rarity">
-              {item.rarity || "N/A"}
-            </span>
-          </li>
-          <span className="inventory-item-modal__specs-divide">|</span>
-          <li className="inventory-item-modal__specs-item">
-            <span className="inventory-item-modal__specs-label">Qty:</span>
-            <span className="inventory-item-modal__specs-qty">
-              {inventoryItem?.quantity ?? 0}
-            </span>
-          </li>
-          <span className="inventory-item-modal__specs-divide">|</span>
-          <li className="inventory-item-modal__specs-item">
-            <span className="inventory-item-modal__specs-label">Effect:</span>
-            <span className="inventory-item-modal__specs-effect">
-              {item.effect?.damage || "N/A"}
-            </span>
-          </li>
-        </ul>
-      </section>
-      <section className="inventory-item-modal__desc">
-        <h3 className="inventory-item-modal__desc-title">Description:</h3>
-        <p className="inventory-item-modal__desc-text">{item.description}</p>
-      </section>
       <div className="inventory-item-modal__message">
         {message?.type === "level" && (
           <p>

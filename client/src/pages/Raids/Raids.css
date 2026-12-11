@@ -11,11 +11,11 @@
 }
 
 .raids__title {
-  font-size: 34px;
+  font-size: var(--font-2xl);
   line-height: normal;
   font-weight: bolder;
   min-width: 100%;
-  margin: 15px 0 0 0;
+  margin: 20px 0 0 0;
   box-sizing: border-box;
   color: #97e8ff;
   background-color: #13152f;
@@ -23,7 +23,8 @@
 }
 
 .raids__placeholder {
-  color: #97e8ff;
+  color: white;
   font-weight: 600;
+  font-size: var(--font-xl);
   margin: 100px 0 0 0;
 }

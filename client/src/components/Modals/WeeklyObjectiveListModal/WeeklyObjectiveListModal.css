@@ -6,7 +6,7 @@
 
 .objective-list-modal__desc {
   color: #97e8ff;
-  font-size: 14px;
+  font-size: var(--font-s);
   margin: 5px 0 15px 0;
 }
 
@@ -17,7 +17,7 @@
   gap: 10px;
   margin: 0 0 15px 0;
   width: 100%;
-  max-height: 200px;
+  max-height: 300px;
   overflow: scroll;
   padding: 5px;
   background-color: #075f8b3a;
@@ -35,7 +35,7 @@
   border-radius: 0;
   border: #97e8ff 3px solid;
   color: #97e8ff;
-  font-size: 14px;
+  font-size: var(--font-s);
   font-weight: 600;
   cursor: pointer;
 
@@ -44,6 +44,10 @@
 
 .objective-list-modal__item:hover {
   border: #15b1ff 3px solid;
+  color: #15b1ff;
+}
+
+.objective-list-modal__item:hover .objective-list-modal__stats {
   color: #15b1ff;
 }
 
@@ -57,9 +61,12 @@
   display: flex;
   flex-direction: row;
   font-weight: 400;
-  font-size: 12px;
+  font-size: var(--font-xs);
+  color: white;
   gap: 4px;
   align-self: center;
+
+  transition: 0.2s ease;
 }
 
 .objective-list-modal__stats-label {

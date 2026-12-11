@@ -87,58 +87,70 @@ const ShopItemModal = ({ item, mode }) => {
   return (
     <div className="shop-item-modal">
       <h2 className="shop-item-modal__title">{item.name}</h2>
-      <div className="shop-item-modal__image-cont">
-        <img
-          className="shop-item-modal__image"
-          src={itemIcon}
-          alt="Item Image"
-        />
+      <div className="shop-item-modal__item">
+        <div className="shop-item-modal__image-price">
+          <div className="shop-item-modal__image-cont">
+            <img
+              className="shop-item-modal__image"
+              src={itemIcon}
+              alt="Item Image"
+            />
+          </div>
+          <div className="shop-item-modal__price-cont">
+            <p className="shop-item-modal__price-label">Price:</p>
+            <p className="shop-item-modal__price">{item.price.buy} GOLD</p>
+          </div>
+        </div>
+        <div className="shop-item-modal__info">
+          <section className="shop-item-modal__specs-section">
+            <ul className="shop-item-modal__specs">
+              <li className="shop-item-modal__specs-item">
+                <span className="shop-item-modal__specs-label">Name:</span>
+                <span className="shop-item-modal__specs-name">{item.name}</span>
+              </li>
+              <span className="shop-item-modal__specs-divide">|</span>
+              <li className="shop-item-modal__specs-item">
+                <span className="shop-item-modal__specs-label">Type:</span>
+                <span className="shop-item-modal__specs-type">
+                  {item.itemType}
+                </span>
+              </li>
+              <span className="shop-item-modal__specs-divide">|</span>
+              <li className="shop-item-modal__specs-item">
+                <span className="shop-item-modal__specs-label">Level:</span>
+                <span className="shop-item-modal__specs-level">
+                  {item.levelRequirement || "N/A"}
+                </span>
+              </li>
+              <span className="shop-item-modal__specs-divide">|</span>
+              <li className="shop-item-modal__specs-item">
+                <span className="shop-item-modal__specs-label">Rarity:</span>
+                <span className="shop-item-modal__specs-rarity">
+                  {item.rarity || "N/A"}
+                </span>
+              </li>
+              <span className="shop-item-modal__specs-divide">|</span>
+              <li className="shop-item-modal__specs-item">
+                <span className="shop-item-modal__specs-label">Qty:</span>
+                <span className="shop-item-modal__specs-qty">
+                  {inventoryItem?.quantity || 0}
+                </span>
+              </li>
+              <span className="shop-item-modal__specs-divide">|</span>
+              <li className="shop-item-modal__specs-item">
+                <span className="shop-item-modal__specs-label">Effect:</span>
+                <span className="shop-item-modal__specs-effect">
+                  {item.effect.damage}
+                </span>
+              </li>
+            </ul>
+          </section>
+          <section className="shop-item-modal__desc">
+            <h3 className="shop-item-modal__desc-title">Description:</h3>
+            <p className="shop-item-modal__desc-text">{item.description}</p>
+          </section>
+        </div>
       </div>
-      <section className="shop-item-modal__specs-section">
-        <ul className="shop-item-modal__specs">
-          <li className="shop-item-modal__specs-item">
-            <span className="shop-item-modal__specs-label">Name:</span>
-            <span className="shop-item-modal__specs-name">{item.name}</span>
-          </li>
-          <span className="shop-item-modal__specs-divide">|</span>
-          <li className="shop-item-modal__specs-item">
-            <span className="shop-item-modal__specs-label">Type:</span>
-            <span className="shop-item-modal__specs-type">{item.itemType}</span>
-          </li>
-          <span className="shop-item-modal__specs-divide">|</span>
-          <li className="shop-item-modal__specs-item">
-            <span className="shop-item-modal__specs-label">Level:</span>
-            <span className="shop-item-modal__specs-level">
-              {item.levelRequirement || "N/A"}
-            </span>
-          </li>
-          <span className="shop-item-modal__specs-divide">|</span>
-          <li className="shop-item-modal__specs-item">
-            <span className="shop-item-modal__specs-label">Rarity:</span>
-            <span className="shop-item-modal__specs-rarity">
-              {item.rarity || "N/A"}
-            </span>
-          </li>
-          <span className="shop-item-modal__specs-divide">|</span>
-          <li className="shop-item-modal__specs-item">
-            <span className="shop-item-modal__specs-label">Qty:</span>
-            <span className="shop-item-modal__specs-qty">
-              {inventoryItem?.quantity || 0}
-            </span>
-          </li>
-          <span className="shop-item-modal__specs-divide">|</span>
-          <li className="shop-item-modal__specs-item">
-            <span className="shop-item-modal__specs-label">Effect:</span>
-            <span className="shop-item-modal__specs-effect">
-              {item.effect.damage}
-            </span>
-          </li>
-        </ul>
-      </section>
-      <section className="shop-item-modal__desc">
-        <h3 className="shop-item-modal__desc-title">Description:</h3>
-        <p className="shop-item-modal__desc-text">{item.description}</p>
-      </section>
       <div className="shop-item-modal__message">
         {message?.type === "level" && (
           <p>
@@ -149,7 +161,7 @@ const ShopItemModal = ({ item, mode }) => {
             *
           </p>
         )}
-        {message?.type === "buy" && <p>* Not Enough Coins *</p>}
+        {message?.type === "buy" && <p>* Not Enough Gold *</p>}
         {message?.type === "sell" && <p>* Not Enough Items *</p>}
         {message?.type === "equipped" && <p>* Item Equipped *</p>}
       </div>

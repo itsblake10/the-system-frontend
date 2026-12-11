@@ -4,7 +4,7 @@
 }
 
 .confirm-modal__text {
-  font-size: 12px;
+  font-size: var(--font-base);
   font-weight: 600;
   color: #ff0000;
   margin: 8px 0 0 0;
@@ -12,29 +12,29 @@
 
 .confirm-modal__message {
   color: #97e8ff;
-  margin: 5px 0 0 0;
-  font-size: 14px;
+  margin: 5px 0 5px 0;
+  font-size: var(--font-base);
   font-weight: 600;
 }
 
 .confirm-modal__buttons {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin: 10px 0 10px 0;
+  gap: 5px;
 }
 
 .confirm-modal__button {
-  background: none;
   padding: 5px;
-  border-radius: 0;
-  border: #97e8ff 2.5px solid;
-  color: #97e8ff;
-  font-size: 18px;
+  width: 100%;
+  max-height: min-content;
+  margin-top: 10px;
+  font-size: var(--font-base);
   font-weight: bold;
-  line-height: 24px;
+  color: #97e8ff;
   cursor: pointer;
-  height: 40px;
+  border: 0.15rem solid;
+  border-radius: 0;
+  background: none;
 
   transition: transform 0.2s ease;
 }
@@ -46,13 +46,14 @@
 }
 
 .confirm-modal__button_red {
-  color: #ff6868;
-  border: #ff6868 2.5px solid;
+  color: #ff0000;
+  border: #ff0000 2.5px solid;
 }
 
 .confirm-modal__button_red:hover {
   color: #ff0000;
   border: #ff0000 2.5px solid;
+  transform: scale(1.01);
 }
 
 .confirm-modal__err-msg {

@@ -1,8 +1,9 @@
 .preview-img-modal {
-  margin: 10px 0 5px 0;
+  margin: 20px 0 5px 0;
 }
 
 .preview-img-modal__image {
-  width: 90%;
+  width: 100%;
+  max-width: 350px;
   border: #15b1ff 1px solid;
 }

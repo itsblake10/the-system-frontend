@@ -1,17 +1,17 @@
 .level-progress {
-  background-color: rgba(19, 21, 47, 0.5);
+  background-color: rgba(19, 21, 47, 0.8);
   border: 2px #15b1ff solid;
   height: fit-content;
   display: flex;
   flex-direction: column;
   min-width: 100%;
-  margin: 0 0 15px 0;
   box-sizing: border-box;
+  grid-column: 1 / -1;
 }
 
 .level-progress__heading {
   color: #97e8ff;
-  font-size: 16px;
+  font-size: var(--font-l);
   font-weight: bold;
   text-decoration: underline;
   margin: 10px 0 10px 0;
@@ -30,9 +30,15 @@
   justify-content: space-between;
 }
 
-.level-progress__level {
+.level-progress__current-level {
+  color: white;
+  font-size: var(--font-xl);
+  font-weight: bold;
+}
+
+.level-progress__next-level {
   color: #97e8ff;
-  font-size: 22px;
+  font-size: var(--font-xl);
   font-weight: bold;
 }
 
@@ -52,6 +58,7 @@
   height: 70%;
   border: none;
   margin: 0.5px 2px 0 2px;
+  box-shadow: 0 0 2px 1px #97e8ff;
 
   transition: width 0.3s ease;
 }
@@ -59,6 +66,7 @@
 .level-progress__xp {
   color: #97e8ff;
   font-weight: 600;
+  font-size: var(--font-s);
   align-self: flex-end;
 }
 
@@ -67,9 +75,13 @@
   font-weight: 400;
 }
 
+.level-progress__player-xp {
+  color: white;
+}
+
 .level-progress__reward-title {
-  color: #97e8ff;
-  font-size: 14px;
+  color: white;
+  font-size: var(--font-base);
   margin: 10px 0 0 0;
 }
 
@@ -79,5 +91,9 @@
   margin: 0 0 15px 0;
 }
 
-/* .level-progress__reward-list-item {
-} */
+/* ------------------------------------ MEDIA QUERIES ----------------------------------- */
+@media (min-width: 1024px) {
+  .level-progress {
+    grid-area: level-progress;
+  }
+}

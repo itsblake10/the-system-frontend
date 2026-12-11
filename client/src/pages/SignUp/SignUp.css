@@ -14,7 +14,9 @@
   position: relative;
   box-sizing: border-box;
   width: 100%;
+  max-width: 750px;
   padding: 40px;
+  margin: 150px 0 0 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -27,7 +29,7 @@
   top: -45px;
   right: -6px;
   padding: 0;
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: bold;
   color: #97e8ff;
   width: 30px;
@@ -45,6 +47,7 @@
 .signup-form__footer {
   box-sizing: border-box;
   width: 100%;
+  max-width: 750px;
   margin: 0 0 300px 0;
   padding: 20px;
   gap: 5px;
@@ -57,12 +60,12 @@
 
 .signup-form__footer-text {
   color: white;
-  font-size: 24px;
+  font-size: var(--font-base);
   font-weight: 600;
 }
 
 .signup-form__footer-link {
-  font-size: 22px;
+  font-size: var(--font-base);
   font-weight: 600;
   text-decoration: none;
   color: #97e8ff;

@@ -23,7 +23,6 @@ const PlayerCurrency = () => {
             src="/coin-icon.svg"
             alt="Coin Icon"
           />
-          <span className="player-currency__divider"></span>
           <p className="player-currency__coins-amount">
             {player.currency?.coins}
           </p>
@@ -38,7 +37,6 @@ const PlayerCurrency = () => {
             src="/raid-key-icon.svg"
             alt="Raid Key Icon"
           />
-          <span className="player-currency__divider"></span>
           <p className="player-currency__raid-keys-amount">
             {player.currency?.raidKeys}
           </p>

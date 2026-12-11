@@ -1,6 +1,4 @@
 .game-item {
-  min-width: 60px;
-  min-height: 60px;
   border: 2px #97e8ff solid;
   display: flex;
   flex-direction: column;
@@ -13,14 +11,20 @@
   container-type: size;
 }
 
+.game-item:hover {
+  box-shadow:
+    0 0 4px #97e8ff,
+    0 0 8px #97e8ff;
+  transform: scale(1.01);
+}
+
 .game-item__name {
   color: white;
   font-size: clamp(8px, 12cqw, 24px);
   font-weight: 600;
-  max-height: 16cqh;
-  max-width: 85cqw;
   overflow: hidden;
   text-overflow: ellipsis;
+  max-width: 100%;
   white-space: nowrap;
 }
 
@@ -32,8 +36,6 @@
 }
 
 .game-item__empty {
-  min-width: 60px;
-  min-height: 60px;
   border: 2px #97e8ff solid;
   display: flex;
   flex-direction: column;

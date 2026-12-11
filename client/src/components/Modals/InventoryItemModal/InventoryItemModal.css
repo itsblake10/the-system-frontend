@@ -1,14 +1,18 @@
 .inventory-item-modal {
   display: flex;
   flex-direction: column;
-  margin: 10px 0 0 0;
 }
 
 .inventory-item-modal__title {
   color: #97e8ff;
   font-weight: 700;
-  font-size: 24px;
-  margin: 0 0 10px 0;
+  font-size: var(--font-2xl);
+  margin: 0 0 15px 0;
+}
+
+.inventory-item-modal__item {
+  display: flex;
+  flex-direction: column;
 }
 
 .inventory-item-modal__image-cont {
@@ -31,7 +35,7 @@
 .inventory-item-modal__specs-section {
   border: #97e8ff 1px solid;
   max-height: 100px;
-  margin: 14px 0 10px 0;
+  margin: 15px 0 10px 0;
   text-align: left;
   display: flex;
   justify-content: center;
@@ -48,7 +52,7 @@
 
 .inventory-item-modal__specs-divide {
   color: #97e8ff;
-  font-size: 12px;
+  font-size: var(--font-s);
 }
 
 .inventory-item-modal__specs-item {
@@ -60,38 +64,38 @@
 
 .inventory-item-modal__specs-label {
   color: #97e8ff;
-  font-size: 12px;
+  font-size: var(--font-s);
   font-weight: 600;
 }
 
 .inventory-item-modal__specs-name {
   color: white;
-  font-size: 11px;
+  font-size: var(--font-xs);
 }
 
 .inventory-item-modal__specs-type {
   color: white;
-  font-size: 11px;
+  font-size: var(--font-xs);
 }
 
 .inventory-item-modal__specs-level {
   color: #acff11;
-  font-size: 11px;
+  font-size: var(--font-xs);
 }
 
 .inventory-item-modal__specs-rarity {
   color: #00ff00;
-  font-size: 11px;
+  font-size: var(--font-xs);
 }
 
 .inventory-item-modal__specs-qty {
   color: white;
-  font-size: 11px;
+  font-size: var(--font-xs);
 }
 
 .inventory-item-modal__specs-effect {
   color: #00ff00;
-  font-size: 11px;
+  font-size: var(--font-xs);
 }
 
 .inventory-item-modal__desc {
@@ -103,14 +107,14 @@
 
 .inventory-item-modal__desc-title {
   color: #97e8ff;
-  font-size: 14px;
+  font-size: var(--font-s);
   text-align: left;
 }
 
 .inventory-item-modal__message {
   color: white;
   margin: 25px 0 5px 0;
-  font-size: 14px;
+  font-size: var(--font-s);
   font-weight: 600;
 }
 
@@ -121,19 +125,18 @@
 .inventory-item-modal__desc-text {
   color: white;
   text-align: left;
-  font-size: 12px;
+  font-size: var(--font-s);
 }
 
 .inventory-item-modal__button {
   background: none;
   padding: 5px;
-  margin: 0 0 10px 0;
+  margin: 0 0 0 0;
   border-radius: 0;
-  border: #97e8ff 2.5px solid;
+  border: #97e8ff 0.15rem solid;
   color: #97e8ff;
-  font-size: 18px;
+  font-size: var(--font-base);
   font-weight: bold;
-  line-height: 24px;
   cursor: pointer;
   height: 50px;
 
@@ -143,9 +146,9 @@
 .inventory-item-modal__button:not(.inventory-item-modal__button--red):not(
     :disabled
   ):hover {
-  color: #15b1ff;
-  border: #15b1ff 2.5px solid;
-  transform: scale(1.01);
+  color: #13152f;
+  background-color: #15b1ff;
+  border-color: #15b1ff;
 }
 
 .inventory-item-modal__button--red {
@@ -154,9 +157,9 @@
 }
 
 .inventory-item-modal__button--red:not(:disabled):hover {
-  color: #ff0000;
+  color: #13152f;
   border-color: #ff0000;
-  transform: scale(1.01);
+  background-color: #ff0000;
 }
 
 .inventory-item-modal__button:disabled,
@@ -164,4 +167,52 @@
   opacity: 0.5;
   cursor: default;
   transform: none;
+}
+
+/* ------------------------------------ MEDIA QUERIES ----------------------------------- */
+@media (min-width: 600px) {
+  .inventory-item-modal {
+    padding: 0 10px 10px 10px;
+  }
+
+  .inventory-item-modal__item {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .inventory-item-modal__info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .inventory-item-modal__specs-section {
+    margin: 5px 0 10px 0;
+  }
+
+  .inventory-item-modal__desc-text {
+    font-size: var(--font-xs);
+  }
+
+  .inventory-item-modal__button {
+    height: 60px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .inventory-item-modal {
+    padding: 0 15px 15px 15px;
+  }
+
+  .inventory-item-modal__item {
+    gap: 15px;
+  }
+
+  .inventory-item-modal__specs {
+    padding: 6px;
+  }
+
+  .inventory-item-modal__specs-label {
+    font-size: var(--font-xs);
+  }
 }

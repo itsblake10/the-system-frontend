@@ -1,5 +1,6 @@
 :root {
   font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-size: 16px;
   line-height: 1.5;
   font-weight: 400;
 
@@ -11,6 +12,46 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* MOBILE: default (320px+) */
+  --font-3xs: clamp(0.5rem, 0.45rem + 0.2vw, 0.625rem);
+  --font-2xs: clamp(0.5625rem, 0.55rem + 0.1vw, 0.6875rem);
+  --font-xs: clamp(0.6875rem, 0.65rem + 0.15vw, 0.8125rem);
+  --font-s: clamp(0.8125rem, 0.75rem + 0.2vw, 0.9375rem);
+  --font-base: clamp(0.9375rem, 0.8rem + 0.8vw, 1.125rem);
+  --font-l: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --font-xl: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --font-2xl: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+}
+
+/* MEDIA QUERIES */
+
+/* TABLET: 600px+ */
+@media (min-width: 600px) {
+  :root {
+    --font-3xs: clamp(0.6875rem, 0.6rem + 0.3vw, 0.8125rem);
+    --font-2xs: clamp(0.6875rem, 0.65rem + 0.1vw, 0.8125rem);
+    --font-xs: clamp(0.8125rem, 0.75rem + 0.2vw, 0.9375rem);
+    --font-s: clamp(1rem, 0.9rem + 0.4vw, 1.125rem);
+    --font-base: clamp(1.2rem, 1.05rem + 0.6vw, 1.375rem);
+    --font-l: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem);
+    --font-xl: clamp(1.5rem, 1.3rem + 0.6vw, 1.875rem);
+    --font-2xl: clamp(1.75rem, 1.5rem + 0.8vw, 2.25rem);
+  }
+}
+
+/* DESKTOP: 1024px+ */
+@media (min-width: 1024px) {
+  :root {
+    --font-3xs: clamp(0.75rem, 0.65rem + 0.3vw, 0.875rem);
+    --font-2xs: clamp(0.8125rem, 0.75rem + 0.15vw, 0.9375rem);
+    --font-xs: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
+    --font-s: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+    --font-base: clamp(1.375rem, 1.2rem + 0.4vw, 1.5rem);
+    --font-l: clamp(1.5rem, 1.3rem + 0.4vw, 1.75rem);
+    --font-xl: clamp(1.75rem, 1.5rem + 0.5vw, 2.125rem);
+    --font-2xl: clamp(2rem, 1.7rem + 0.7vw, 2.5rem);
+  }
 }
 
 a {

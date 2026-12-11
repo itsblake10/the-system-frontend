@@ -173,24 +173,26 @@ function Game({ onOpenTaskModal }) {
   return (
     <main className="game__page">
       <h1 className="game__title">GAME</h1>
-      <div className="game__container">
-        <MmaModeSelection
-          data={gameSettings}
-          updateData={updateData}
-          next={handleSaveMma}
-          disabled={!mmaChanged}
-        />
-      </div>
-      <div className="game__container">
-        <QuestObjectiveSelection
-          data={gameSettings}
-          onAddTask={handleAddTask}
-          onRemoveTask={handleRemoveTask}
-          updateTaskGoal={updateTaskGoal}
-          onOpenTaskModal={onOpenTaskModal}
-          onFinish={handleSaveQuestObjective}
-          disabled={!questObjectiveChanged}
-        />
+      <div className="game__grid">
+        <div className="game__container">
+          <MmaModeSelection
+            data={gameSettings}
+            updateData={updateData}
+            next={handleSaveMma}
+            disabled={!mmaChanged}
+          />
+        </div>
+        <div className="game__container">
+          <QuestObjectiveSelection
+            data={gameSettings}
+            onAddTask={handleAddTask}
+            onRemoveTask={handleRemoveTask}
+            updateTaskGoal={updateTaskGoal}
+            onOpenTaskModal={onOpenTaskModal}
+            onFinish={handleSaveQuestObjective}
+            disabled={!questObjectiveChanged}
+          />
+        </div>
       </div>
     </main>
   );

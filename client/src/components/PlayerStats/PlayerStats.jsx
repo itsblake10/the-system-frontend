@@ -16,8 +16,8 @@ const PlayerStats = () => {
   return (
     <div className="player-stats">
       <h2 className="player-stats__heading">STATS</h2>
-      <div className="player-stats__stat-container">
-        <ul className="player-stats__list-left">
+      <div className="player-stats__container">
+        <ul className="player-stats__list">
           <li className="player-stats__list-item">
             <img
               className="player-stats__icon"
@@ -47,9 +47,7 @@ const PlayerStats = () => {
             <p className="player-stats__name">PER:</p>
             <p className="player-stats__amount">{player.playerStats.PER}</p>
           </li>
-        </ul>
 
-        <ul className="player-stats__list-right">
           <li className="player-stats__list-item">
             <img
               className="player-stats__icon"

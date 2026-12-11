@@ -1,62 +1,92 @@
 .player-stats {
-  background-color: rgba(19, 21, 47, 0.5);
+  background-color: rgba(19, 21, 47, 0.8);
   border: 2px #15b1ff solid;
-  height: fit-content;
   display: flex;
   flex-direction: column;
   min-width: 100%;
   box-sizing: border-box;
+  grid-column: 1 / -1;
 }
 
 .player-stats__heading {
   color: #97e8ff;
-  font-size: 18px;
+  font-size: var(--font-l);
   margin: 10px 0 0 0;
 }
 
-.player-stats__stat-container {
+.player-stats__container {
   display: flex;
-  flex-direction: row;
-  justify-content: space-around;
-  margin: 10px 0 15px 0;
+  justify-content: center;
 }
 
-.player-stats__list-left {
+.player-stats__list {
+  margin: 10px 10px 15px 10px;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.player-stats__list-right {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-content: center;
+  row-gap: 15px;
+  column-gap: 40px;
 }
 
 .player-stats__list-item {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
+  width: 100%;
 }
 
 .player-stats__icon {
   color: #97e8ff;
-  min-width: 20px;
-  max-height: 20px;
+  width: clamp(1rem, 1rem + 0.8vw, 1.75rem);
+  height: clamp(1rem, 1rem + 0.8vw, 1.75rem);
+  flex-shrink: 0;
 }
 
 .player-stats__name {
   color: #97e8ff;
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--font-s);
 }
 
 .player-stats__amount {
-  color: #97e8ff;
+  color: white;
   font-weight: bold;
-  font-size: 16px;
+  font-size: var(--font-base);
+}
+
+/* ------------------------------------ MEDIA QUERIES ----------------------------------- */
+@media (min-width: 400px) {
+  .player-stats__list {
+    column-gap: clamp(40px, 12vw, 90px);
+  }
+}
+
+@media (min-width: 450px) {
+  .player-stats__name {
+    font-size: var(--font-base);
+  }
+
+  .player-stats__amount {
+    font-size: var(--font-l);
+  }
+}
+
+@media (min-width: 550px) {
+  .player-stats__list {
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
+@media (min-width: 1024px) {
+  .player-stats {
+    grid-area: player-stats;
+  }
+
+  .player-stats__list {
+    align-items: center;
+    grid-template-columns: repeat(2, max-content);
+    row-gap: 30px;
+  }
 }

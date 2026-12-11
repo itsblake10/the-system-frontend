@@ -20,8 +20,10 @@ const LevelProgress = () => {
       <h2 className="level-progress__heading">NEXT LEVEL</h2>
       <div className="level-progress__container">
         <div className="level-progress__level-container">
-          <p className="level-progress__level">{player.playerLevel.level}</p>
-          <p className="level-progress__level">
+          <p className="level-progress__current-level">
+            {player.playerLevel.level}
+          </p>
+          <p className="level-progress__next-level">
             {player.playerLevel.level + 1}
           </p>
         </div>
@@ -34,7 +36,10 @@ const LevelProgress = () => {
         <p className="level-progress__xp">
           XP:{" "}
           <span className="level-progress__xp-amount">
-            {player.playerLevel.xp} / {player.playerLevel.xpToNextLevel}
+            <span className="level-progress__player-xp">
+              {player.playerLevel.xp}
+            </span>{" "}
+            /{player.playerLevel.xpToNextLevel}
           </span>
         </p>
       </div>

@@ -5,37 +5,57 @@
 
 .quest-objective-selection__title {
   color: #97e8ff;
-  font-size: 20px;
+  font-size: var(--font-base);
   text-decoration: underline;
   font-weight: 600;
 }
 
 .quest-objective-selection__subtxt {
-  color: #97e8ff;
-  font-size: 14px;
+  color: white;
+  font-size: var(--font-xs);
   text-align: center;
-  margin: 0 0 15px 0;
+  margin: 5px 0 25px 0;
+}
+
+.quest-objective-selection__quest-container {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid white;
+  border-bottom: 2px solid white;
+  border-radius: 3%;
+}
+
+.quest-objective-selection__objective-container {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid white;
+  border-bottom: 2px solid white;
+  border-radius: 3%;
+  margin: 0 0 30px 0;
 }
 
 .quest-objective-selection__task-container {
   display: flex;
   flex-direction: column;
+  gap: 30px;
 }
 
 .quest-objective-selection__sub-title {
   color: #97e8ff;
-  font-size: 18px;
+  font-size: var(--font-s);
+  margin: 10px 0 0 0;
 }
 
 .quest-objective-selection__desc {
-  color: #97e8ff;
-  font-size: 14px;
+  color: white;
+  font-size: var(--font-xs);
+  margin: 2px 0 0 0;
 }
 
 .quest-objective-selection__sub-desc {
   color: #97e8ff;
-  font-size: 14px;
-  margin: 5px 0 5px 0;
+  font-size: var(--font-xs);
+  margin: 10px 0 10px 0;
   font-weight: 600;
 }
 
@@ -48,21 +68,23 @@
 .quest-objective-selection__list-label_task {
   color: #97e8ff;
   font-weight: 600;
-  margin: 0 0 0 20px;
+  font-size: var(--font-s);
+  margin: 0 0 0 15px;
 }
 
 .quest-objective-selection__list-label_goal {
   color: #97e8ff;
   font-weight: 600;
-  margin: 0 40px 0 0;
+  font-size: var(--font-s);
+  margin: 0 50px 0 0;
 }
 
 .quest-objective-selection__qst-list {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: 0 0 15px 0;
+  gap: 14px;
+  margin: 0 0 20px 0;
 }
 
 /* .quest-objective-selection__qst-item {
@@ -72,8 +94,8 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  margin: 0 0 30px 0;
+  gap: 14px;
+  margin: 0 0 20px 0;
 }
 
 /* .quest-objective-selection__obj-item {
@@ -84,13 +106,13 @@
   text-align: center;
   justify-content: center;
   width: 100%;
-  height: 80%;
+  height: 100%;
   padding: 0 0 4px 0;
   background: none;
   border-radius: 10px;
   border: #97e8ff 3px solid;
   color: #97e8ff;
-  font-size: 26px;
+  font-size: var(--font-2xl);
   font-weight: bold;
 
   transition: 0.2s;
@@ -111,20 +133,58 @@
   border-radius: 0;
   border: #97e8ff 3px solid;
   color: #97e8ff;
-  font-size: 26px;
+  font-size: var(--font-xl);
   font-weight: bold;
   line-height: 24px;
   cursor: pointer;
 
-  transition: 0.3s;
+  transition: transform 0.2s ease;
 }
 
 .quest-objective-selection__submit-button:not(:disabled):hover {
-  border: #15b1ff 3px solid;
-  color: #15b1ff;
+  color: #13152f;
+  background-color: #15b1ff;
+  border-color: #15b1ff;
 }
 
 .quest-objective-selection__submit-button:disabled {
   opacity: 0.5;
   cursor: default;
+}
+
+/* ------------------------------------ MEDIA QUERIES ----------------------------------- */
+@media (min-width: 600px) {
+  .quest-objective-selection__qst-list {
+    gap: 16px;
+  }
+
+  .quest-objective-selection__obj-list {
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .quest-objective-selection__task-container {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 30px;
+    margin: 0 0 30px 0;
+  }
+
+  .quest-objective-selection__objective-container {
+    margin: 0 0 0 0;
+    padding: 0 0 8px 0;
+  }
+
+  .quest-objective-selection__quest-container {
+    padding: 0 0 8px 0;
+  }
+
+  .quest-objective-selection__qst-list {
+    gap: 24px;
+  }
+
+  .quest-objective-selection__obj-list {
+    gap: 24px;
+  }
 }
